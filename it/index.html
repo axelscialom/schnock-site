@@ -167,6 +167,11 @@
 	
 	<!-- Custom button -->
 	
+	<!-- Réveillon -->
+	<li class="nav__item nav__item--reveillon">
+		<a title="Cenone di Capodanno" href="reveillon/">Capodanno</a>
+	</li>
+
 	<!-- Privatisation -->
 	<li class="nav__item nav__item--privatisation">
 		<a title="Eventi privati" href="privatisation/">Eventi privati</a>
@@ -274,6 +279,11 @@
 			
 			<!-- Custom button -->
 			
+			<!-- Réveillon -->
+			<li class="burger-menu__item burger-menu__item--reveillon">
+				<a title="Cenone di Capodanno" href="reveillon/">Capodanno</a>
+			</li>
+
 			<!-- Privatisation -->
 			<li class="burger-menu__item burger-menu__item--privatisation">
 				<a title="Eventi privati" href="privatisation/">Eventi privati</a>
@@ -475,6 +485,28 @@ Schnock è parigino, va da sé… ha una personalità tutta sua…</p>									<
 		Vedi la carta completa	</a>		</div>
 	</section>
 	
+	<!-- Réveillon teaser -->
+	<section class="s--about s--reveillon-teaser page-content page-content--xl grid grid-2-col grid-gap-md reveal">
+		<div class="about__picture reveal-1">
+			<div class="img-ratio-1_1 img-effect img-effect--sm" role="img" aria-label="Illustrazione del Capodanno di Schnock: palme e facciata sotto un cielo stellato" style="background-image: url('../images/reveillon-schnock-carre.jpg');"></div>
+		</div>
+
+		<div class="about__text reveal-2">
+			<p class="reveillon__date">Giovedì 31 dicembre 2026</p>
+			<h2 class="text--grey">
+				<span class="restaurant-name">Cenone di Capodanno</span>
+			</h2>
+			<p>Trascorrete il Capodanno con Schnock: una cena in sette portate il 31 dicembre, dall'ostrica speciale al manzo Black Angus in salsa Rossini, poi una serata con DJ set per festeggiare il nuovo anno.</p>
+			<ul class="teaser__facts">
+				<li>Menù di Capodanno in 7 portate <span>95 €</span></li>
+				<li>Serata <span>DJ set</span></li>
+			</ul>
+			<div class="buttons-wrap">
+				<a href="reveillon/" class="btn btn--light">Scopri il menù di Capodanno</a>
+			</div>
+		</div>
+	</section>
+
 	<!-- Privatisation teaser -->
 	<section class="s--about s--privatisation-teaser page-content page-content--xl grid grid-2-col grid-gap-md reveal">
 		<div class="about__picture reveal-1">
@@ -497,6 +529,62 @@ Schnock è parigino, va da sé… ha una personalità tutta sua…</p>									<
 				<a href="privatisation/" class="btn btn--light">Scopri gli eventi privati</a>
 			</div>
 		</div>
+	</section>
+
+	<!-- Exposition -->
+	<section class="s--exposition page-content page-content--xl reveal" id="exposition">
+		<div class="exposition grid grid-2-col grid-gap-md">
+			<div class="exposition__photos reveal-1">
+				<img class="exposition__photo exposition__photo--port" src="../images/exposition-fagnoni-port.jpg" alt="Fotografia di Sébastien Fagnoni: due sagome su un molo di fronte a una barca a vela, in bianco e nero" loading="lazy" width="753" height="343">
+				<img class="exposition__photo" src="../images/exposition-fagnoni-fleur.jpg" alt="Fotografia di Sébastien Fagnoni: fiore di camelia imperlato di gocce, in bianco e nero" loading="lazy" width="443" height="443">
+				<img class="exposition__photo" src="../images/exposition-fagnoni-ville.jpg" alt="Fotografia di Sébastien Fagnoni: riflesso di palazzi in una pozzanghera, in bianco e nero" loading="lazy" width="296" height="446">
+			</div>
+			<div class="exposition__text reveal-2">
+				<p class="exposition__kicker">Mostra del momento</p>
+				<h2 class="exposition__title">Sébastien Fagnoni</h2>
+				<p class="exposition__theme">Strada <span class="separator-cercle">•</span> Architettura <span class="separator-cercle">•</span> Natura</p>
+				<p>Schnock espone alle sue pareti le fotografie in bianco e nero di Sébastien Fagnoni. Una mostra da scoprire durante un pranzo, una cena o un drink al bancone.</p>
+				<p class="exposition__dates">Dal 1° dicembre 2026 al 30 gennaio 2027</p>
+				<a class="exposition__link" href="../images/exposition-fagnoni-affiche.jpg" target="_blank" rel="noopener">Vedi la locandina</a>
+			</div>
+		</div>
+		<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ExhibitionEvent",
+ "name": "Strada, Architettura, Natura: mostra fotografica di Sébastien Fagnoni",
+ "description": "Mostra di fotografie in bianco e nero di Sébastien Fagnoni da Schnock, Parigi 17°, dal 1° dicembre 2026 al 30 gennaio 2027.",
+ "startDate": "2026-12-01",
+ "endDate": "2027-01-30",
+ "eventStatus": "https://schema.org/EventScheduled",
+ "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+ "image": [
+  "https://www.schnock-restaurant.fr/images/exposition-fagnoni-affiche.jpg"
+ ],
+ "url": "https://www.schnock-restaurant.fr/#exposition",
+ "location": {
+  "@type": "Restaurant",
+  "@id": "https://www.schnock-restaurant.fr/#restaurant",
+  "name": "Schnock",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "31 rue Guillaume Tell",
+   "postalCode": "75017",
+   "addressLocality": "Paris",
+   "addressCountry": "FR"
+  }
+ },
+ "performer": {
+  "@type": "Person",
+  "name": "Sébastien Fagnoni"
+ },
+ "organizer": {
+  "@type": "Organization",
+  "name": "Schnock",
+  "url": "https://www.schnock-restaurant.fr/"
+ }
+}
+</script>
 	</section>
 
 	<!-- Useful infos & opening hours -->

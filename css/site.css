@@ -146,22 +146,26 @@
 }
 
 /* Home: privatisation teaser */
-.s--privatisation-teaser .about__text h2 {
+.s--privatisation-teaser .about__text h2,
+.s--reveillon-teaser .about__text h2 {
 	margin-bottom: var(--marge-sm);
 }
 
-.s--privatisation-teaser .teaser__facts {
+.s--privatisation-teaser .teaser__facts,
+.s--reveillon-teaser .teaser__facts {
 	margin: var(--marge-sm) 0 0;
 	padding: 0;
 	list-style: none;
 }
 
-.s--privatisation-teaser .teaser__facts li {
+.s--privatisation-teaser .teaser__facts li,
+.s--reveillon-teaser .teaser__facts li {
 	padding: 6px 0;
 	border-bottom: 1px solid var(--color_light-grey);
 }
 
-.s--privatisation-teaser .teaser__facts span {
+.s--privatisation-teaser .teaser__facts span,
+.s--reveillon-teaser .teaser__facts span {
 	float: right;
 	color: var(--color_light-black);
 }
@@ -638,3 +642,94 @@
 .takeaway-video { max-width: 320px; margin: 0 auto 2rem; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(43, 58, 68, .25); background: #2B3A44; }
 .takeaway-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
 .takeaway-video--home { max-width: 260px; }
+
+/* Réveillon */
+.s--reveillon-teaser .about__text .buttons-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--marge-sm);
+}
+
+.s--reveillon-teaser .about__text .buttons-wrap .btn {
+	margin: 0;
+}
+
+.reveillon__date {
+	color: var(--color_light-black);
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	font-size: .85em;
+}
+
+.s--reveillon-menu .menu__note {
+	text-align: center;
+}
+
+.s--reveillon-menu .buttons-wrap {
+	display: flex;
+	justify-content: center;
+	margin-top: var(--marge-md);
+}
+
+/* Exposition du moment (accueil) */
+.s--exposition .exposition {
+	align-items: center;
+	padding: var(--marge-md);
+	border-top: 1px solid var(--color_light-grey);
+	border-bottom: 1px solid var(--color_light-grey);
+}
+
+.exposition__photos {
+	display: grid;
+	grid-template-columns: 3fr 2fr;
+	gap: 8px;
+}
+
+.exposition__photo {
+	display: block;
+	width: 100%;
+	height: 170px;
+	object-fit: cover;
+	filter: grayscale(1);
+}
+
+.exposition__photo--port {
+	grid-column: 1 / -1;
+	height: 190px;
+}
+
+.exposition__kicker,
+.exposition__dates {
+	color: var(--color_light-black);
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	font-size: .8em;
+	margin: 0;
+}
+
+.exposition__title {
+	margin: 6px 0 4px;
+	font-size: 1.4em;
+}
+
+.exposition__theme {
+	margin: 0 0 var(--marge-sm);
+	color: var(--color_primary);
+}
+
+.exposition__dates {
+	margin-top: var(--marge-sm);
+}
+
+.exposition__link {
+	display: inline-block;
+	margin-top: 8px;
+	color: var(--color_primary);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+	.exposition__photo { height: 120px; }
+	.exposition__photo--port { height: 140px; }
+}
