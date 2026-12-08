@@ -14,7 +14,7 @@ import json, os, posixpath, re, sys
 S = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.dirname(S)
 SITE = 'https://www.schnock-restaurant.fr/'
-PAGES = ['', 'menus-carte/', 'photos/', 'privatisation/', 'informations-contact/']
+PAGES = ['', 'menus-carte/', 'photos/', 'privatisation/', 'reveillon/', 'informations-contact/']
 LANGS = ['fr', 'en', 'es', 'it', 'zh', 'ja']
 LABEL = {'fr': 'FR', 'en': 'EN', 'es': 'ES', 'it': 'IT', 'zh': '中文', 'ja': '日本語'}
 HREFLANG = {'fr': 'fr', 'en': 'en', 'es': 'es', 'it': 'it', 'zh': 'zh-Hans', 'ja': 'ja'}
