@@ -15,10 +15,14 @@ S = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(S)
 SITE = 'https://www.schnock-restaurant.fr/'
 URL = SITE + 'reveillon/'
+# 2026-12-26 : le réveillon affiche complet (axel). Les boutons invitent à réserver un autre soir.
+FULL = True
 
 TITLE = 'Réveillon du Nouvel An à Paris 17e | Dîner du 31 décembre & DJ set · Schnock'
 DESCR = ("Passez votre réveillon du 31 décembre 2026 chez Schnock, Paris 17e (Pereire) : menu du Nouvel An "
          "en 7 temps à 95 €, huître, foie gras, Saint-Jacques, bœuf Rossini, puis soirée DJ set. Réservez votre table.")
+if FULL:
+    DESCR = DESCR.replace('Réservez votre table.', 'Le réveillon affiche complet.')
 
 DISHES = [
     ('Huître spéciale', 'Granité citron vert au poivre de Timut'),
@@ -38,12 +42,14 @@ FAQ = [
     ('Les boissons sont-elles comprises ?',
      "Non, le menu est proposé hors boissons. Les boissons se commandent à la carte, notre équipe vous conseille."),
     ('Comment réserver pour le réveillon ?',
-     "Réservez en ligne avec le bouton Réserver ou appelez-nous au 01 47 64 86 04. Les places sont limitées, pensez à réserver tôt. Pour un groupe, contactez-nous directement."),
+     "Le réveillon 2026 affiche complet, merci à tous ! Vous pouvez dès maintenant réserver une table pour un autre soir avec le bouton Réserver ou au 01 47 64 86 04."),
     ('Où se trouve Schnock ?',
      "Schnock est au 31 rue Guillaume Tell, Paris 17e, à deux pas de la place Pereire : métro Pereire (ligne 3), RER C Pereire-Levallois. Un service de voiturier est disponible."),
 ]
 
-BOOK = '<a class="btn btn--std btn--booking iframe--widget" data-zc-action="open">Réserver ma table</a>'
+BOOK = '<a class="btn btn--std btn--booking iframe--widget" data-zc-action="open">%s</a>' % ('Réserver une autre date' if FULL else 'Réserver ma table')
+NOTICE = '\n\t\t\t<p class="reveillon__notice">Notre réveillon affiche complet, merci à tous ! Réservez dès maintenant votre table pour la nouvelle année.</p>'
+FULL_TAG = ' <span class="reveillon__full">Complet</span>' if FULL else ''
 
 
 def read(p):
@@ -83,7 +89,7 @@ def head_ld():
                         'addressLocality': 'Paris', 'addressCountry': 'FR'},
         },
         'organizer': {'@type': 'Organization', 'name': 'Schnock', 'url': SITE},
-        'offers': {'@type': 'Offer', 'price': '95', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock',
+        'offers': {'@type': 'Offer', 'price': '95', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/SoldOut' if FULL else 'https://schema.org/InStock',
                    'url': URL, 'validFrom': '2026-12-01'},
     }
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
@@ -109,7 +115,7 @@ def body(reviews):
 		</div>
 
 		<div class="about__text reveal-2">
-			<p class="reveillon__date">Jeudi 31 décembre 2026</p>
+			<p class="reveillon__date">Jeudi 31 décembre 2026%(full)s</p>
 			<h2 class="text--grey">
 				<span class="restaurant-name">Réveillon du Nouvel An 2027</span>
 			</h2>
@@ -119,7 +125,7 @@ Un réveillon du Nouvel An à Paris, entre amis, en famille ou à deux, dans not
 				<li>Menu du réveillon en 7 temps <span>95 €</span></li>
 				<li>Soirée <span>DJ set</span></li>
 				<li>Boissons <span>à la carte</span></li>
-			</ul>
+			</ul>%(notice)s
 			<div class="buttons-wrap">
 				%(book)s
 				<a href="#menu-reveillon" class="btn btn--light">Voir le menu</a>
@@ -162,7 +168,8 @@ Un réveillon du Nouvel An à Paris, entre amis, en famille ou à deux, dans not
 	</section>
 
 </div>
-''' % {'book': BOOK, 'dishes': dishes(), 'reviews': reviews, 'faq': faq}
+''' % {'book': BOOK, 'dishes': dishes(), 'reviews': reviews, 'faq': faq, 'full': FULL_TAG,
+       'notice': NOTICE if FULL else ''}
 
 
 def make_page():
@@ -184,7 +191,7 @@ def make_page():
 			<span>31 décembre 2026</span>
 			<span class="separator-cercle">•</span>
 			<span>Soirée DJ set</span>
-		</p>
+'''+('\t\t\t<span class="separator-cercle">•</span>\n\t\t\t<span>Complet</span>\n' if FULL else '')+'''		</p>
 		<h1 class="hero-picture__title text--center reveal-2">Passez votre réveillon avec Schnock</h1>
 	</div>
 </div>
@@ -218,7 +225,7 @@ TEASER = '''	<!-- Réveillon teaser -->
 		</div>
 
 		<div class="about__text reveal-2">
-			<p class="reveillon__date">Jeudi 31 décembre 2026</p>
+			<p class="reveillon__date">Jeudi 31 décembre 2026'''+FULL_TAG+'''</p>
 			<h2 class="text--grey">
 				<span class="restaurant-name">Réveillon du Nouvel An</span>
 			</h2>
