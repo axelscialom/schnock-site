@@ -141,37 +141,37 @@ document.querySelectorAll('video[data-src]').forEach(function (video) {
 	}).observe(video)
 })
 
-//-- Season's greetings pop-up: "Joyeuses fêtes" until 31 Dec, then "Bonne année" until 10 Jan 2027 (Paris time).
+//-- Season's greetings pop-up: "Joyeuses fêtes" (Réveillon complet, book for January) until 31 Dec, then "Bonne année" until 10 Jan 2027 (Paris time).
 // Shown once per visitor and per message, never over the cookie banner. Preview with ?fetes=noel or ?fetes=annee
 ;(function () {
 	var TEXTS = {
 		fr: {
-			noel: { kicker: "Toute l'équipe de Schnock", title: 'Joyeuses fêtes', text: "Merci d'avoir partagé cette année à nos tables. Nous vous souhaitons de très belles fêtes, et vous attendons le 31 décembre pour fêter ensemble le passage à 2027.", cta: 'Découvrir le menu du Réveillon' },
+			noel: { kicker: "Toute l'équipe de Schnock", title: 'Joyeuses fêtes', text: "Merci d'avoir partagé cette année à nos tables. Notre Réveillon affiche déjà complet : réservez dès maintenant votre table pour la nouvelle année." },
 			annee: { kicker: "Toute l'équipe de Schnock", title: 'Bonne année 2027', text: 'Nous vous souhaitons une belle et heureuse année, et nous réjouissons de vous retrouver très vite rue Guillaume Tell.' },
 			book: 'Réserver une table', close: 'Fermer',
 		},
 		en: {
-			noel: { kicker: 'From all of us at Schnock', title: 'Happy holidays', text: 'Thank you for sharing this year at our tables. We wish you a wonderful festive season, and look forward to seeing in 2027 with you on 31 December.', cta: "Discover the New Year's Eve menu" },
+			noel: { kicker: 'From all of us at Schnock', title: 'Happy holidays', text: "Thank you for sharing this year at our tables. Our New Year's Eve dinner is already fully booked: book your table now for the new year." },
 			annee: { kicker: 'From all of us at Schnock', title: 'Happy New Year 2027', text: 'We wish you a happy and joyful year, and look forward to welcoming you back on rue Guillaume Tell very soon.' },
 			book: 'Book a table', close: 'Close',
 		},
 		es: {
-			noel: { kicker: 'Todo el equipo de Schnock', title: 'Felices fiestas', text: 'Gracias por compartir este año en nuestras mesas. Les deseamos unas fiestas maravillosas y les esperamos el 31 de diciembre para celebrar juntos la llegada de 2027.', cta: 'Descubrir el menú de Nochevieja' },
+			noel: { kicker: 'Todo el equipo de Schnock', title: 'Felices fiestas', text: "Gracias por compartir este año en nuestras mesas. Nuestra cena de Nochevieja ya está completa: reserve ya su mesa para el año nuevo." },
 			annee: { kicker: 'Todo el equipo de Schnock', title: 'Feliz año 2027', text: 'Les deseamos un año feliz y lleno de alegría, y esperamos volver a verles muy pronto en la rue Guillaume Tell.' },
 			book: 'Reservar mesa', close: 'Cerrar',
 		},
 		it: {
-			noel: { kicker: 'Tutto il team di Schnock', title: 'Buone feste', text: "Grazie per aver condiviso quest'anno alle nostre tavole. Vi auguriamo delle feste meravigliose e vi aspettiamo il 31 dicembre per festeggiare insieme l'arrivo del 2027.", cta: 'Scoprite il menù di Capodanno' },
+			noel: { kicker: 'Tutto il team di Schnock', title: 'Buone feste', text: "Grazie per aver condiviso quest'anno alle nostre tavole. Il nostro cenone di Capodanno è già al completo: prenotate fin d'ora il vostro tavolo per il nuovo anno." },
 			annee: { kicker: 'Tutto il team di Schnock', title: 'Buon anno 2027', text: 'Vi auguriamo un anno sereno e felice, e speriamo di ritrovarvi molto presto in rue Guillaume Tell.' },
 			book: 'Prenota un tavolo', close: 'Chiudi',
 		},
 		zh: {
-			noel: { kicker: 'Schnock 全体团队', title: '节日快乐', text: '感谢您今年光临我们的餐桌。祝您节日愉快，12 月 31 日期待与您一起迎接 2027 年。', cta: '查看跨年夜菜单' },
+			noel: { kicker: 'Schnock 全体团队', title: '节日快乐', text: "感谢您今年光临我们的餐桌。跨年夜晚宴已全部订满，欢迎现在预订新年的餐位。" },
 			annee: { kicker: 'Schnock 全体团队', title: '2027 新年快乐', text: '祝您新年幸福美满，期待早日在 Guillaume Tell 街与您再见。' },
 			book: '预订餐位', close: '关闭',
 		},
 		ja: {
-			noel: { kicker: 'Schnock スタッフ一同', title: '素敵なホリデーを', text: '今年もご来店いただき、ありがとうございました。素敵な年末をお過ごしください。12月31日は、ご一緒に2027年を迎えましょう。', cta: '大晦日のメニューを見る' },
+			noel: { kicker: 'Schnock スタッフ一同', title: '素敵なホリデーを', text: "今年もご来店いただき、ありがとうございました。大晦日のディナーはおかげさまで満席となりました。新年のご予約を、ぜひ今からどうぞ。" },
 			annee: { kicker: 'Schnock スタッフ一同', title: '2027年 あけましておめでとうございます', text: '皆さまにとって幸せな一年となりますように。ギヨーム・テル通りで、またお会いできるのを楽しみにしております。' },
 			book: '席を予約する', close: '閉じる',
 		},
@@ -193,8 +193,8 @@ document.querySelectorAll('video[data-src]').forEach(function (video) {
 	var img = function (name) {
 		return new URL('../images/' + name, script.src).href
 	}
-	// The Réveillon link comes from the menu, so it is right in every language; no link once the page is gone
-	var reveillon = season === 'noel' && !/\/reveillon\/?$/.test(location.pathname) && document.querySelector('a[href$="reveillon/"]')
+	// The Réveillon is fully booked: no link to its menu, the booking button is the only action
+	var reveillon = null
 
 	function build() {
 		var box = document.createElement('div')
