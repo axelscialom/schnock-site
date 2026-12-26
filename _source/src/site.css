@@ -661,6 +661,27 @@
 	font-size: .85em;
 }
 
+/* Réveillon fully booked (2026-12-26) */
+.reveillon__full {
+	display: inline-block;
+	margin-left: 10px;
+	padding: 3px 10px;
+	background: var(--color_gold);
+	color: #FFF;
+	font-weight: 700;
+	letter-spacing: .12em;
+	vertical-align: 1px;
+}
+
+.reveillon__notice {
+	margin-top: var(--marge-sm);
+	padding: 12px 16px;
+	border-left: 2px solid var(--color_gold);
+	background: var(--color_extra-light);
+	color: var(--color_primary);
+	font-weight: 700;
+}
+
 .s--reveillon-menu .menu__note {
 	text-align: center;
 }
