@@ -733,3 +733,70 @@
 	.exposition__photo { height: 120px; }
 	.exposition__photo--port { height: 140px; }
 }
+
+/* Confirmation d'envoi animée (devis et contact) */
+.step2.is-sent {
+	display: block;
+	margin: 8px 0 0;
+	padding: 36px 24px 32px;
+	background: #FFF;
+	color: #2B3A44 !important;
+	border-radius: 10px;
+	text-align: center;
+	font-size: 1.05em;
+	line-height: 1.6;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+	animation: schnock-sent-in .6s cubic-bezier(.2, .8, .3, 1.2) both;
+}
+.step2.is-sent strong {
+	display: block;
+	margin: 14px 0 6px;
+	font-family: var(--font_title);
+	font-size: 1.7em;
+	font-weight: 400;
+	color: #2B3A44;
+}
+.step2.is-sent .schnock-sent__recap {
+	display: inline-block;
+	margin: 14px 0 0;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: #F6EFE3;
+	color: #2B3A44;
+	font-weight: 600;
+	font-size: .95em;
+}
+.schnock-sent__check {
+	display: block;
+	width: 84px;
+	height: 84px;
+	margin: 0 auto;
+}
+.schnock-sent__check circle {
+	fill: none;
+	stroke: #CC9933;
+	stroke-width: 3;
+	stroke-dasharray: 157;
+	stroke-dashoffset: 157;
+	animation: schnock-sent-draw .7s ease-out .2s forwards;
+}
+.schnock-sent__check path {
+	fill: none;
+	stroke: #CC9933;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 40;
+	stroke-dashoffset: 40;
+	animation: schnock-sent-draw .4s ease-out .8s forwards;
+}
+@keyframes schnock-sent-in {
+	from { opacity: 0; transform: translateY(16px) scale(.96); }
+	to { opacity: 1; transform: none; }
+}
+@keyframes schnock-sent-draw {
+	to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.step2.is-sent, .schnock-sent__check circle, .schnock-sent__check path { animation: none; stroke-dashoffset: 0; }
+}
