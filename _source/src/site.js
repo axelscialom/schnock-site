@@ -3,7 +3,7 @@
 // and stops the repeated activation emails. Left empty, forms only show the thank-you message.
 var SCHNOCK_FORM_ENDPOINT = 'https://formsubmit.co/ajax/bd66bd1e31e4cf72497d86a96694b581'
 // Web3Forms access key (sent by web3forms.com to schnock.resto@gmail.com). When set, it replaces FormSubmit.
-var SCHNOCK_WEB3FORMS_KEY = ''
+var SCHNOCK_WEB3FORMS_KEY = '13c2e587-e9cd-4c79-8222-5a76e0585e2f'
 
 //-- Messages in the page language (the site exists in fr, en, es, it, zh, ja)
 var SCHNOCK_LANG = (document.documentElement.lang || 'fr').slice(0, 2)
