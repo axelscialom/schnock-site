@@ -800,3 +800,199 @@
 @media (prefers-reduced-motion: reduce) {
 	.step2.is-sent, .schnock-sent__check circle, .schnock-sent__check path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Season's greetings pop-up (js/site.js) */
+.schnock-voeux {
+	position: fixed;
+	inset: 0;
+	z-index: 2147483000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(12, 16, 24, .55);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+	opacity: 0;
+	transition: opacity .4s ease;
+}
+
+.schnock-voeux.is-open {
+	opacity: 1;
+}
+
+.schnock-voeux__card {
+	position: relative;
+	width: 100%;
+	max-width: 440px;
+	max-height: calc(100vh - 40px);
+	overflow: auto;
+	padding: 44px 36px 36px;
+	background: radial-gradient(120% 90% at 50% 0%, #314f6c 0%, #22374c 60%, #1a2a3b 100%);
+	color: #FFF;
+	text-align: center;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+	outline: none;
+	transform: translateY(18px) scale(.98);
+	transition: transform .6s cubic-bezier(.2, .8, .3, 1);
+}
+
+.schnock-voeux.is-open .schnock-voeux__card {
+	transform: none;
+}
+
+/* Fine gold frame inside the card */
+.schnock-voeux__card::before {
+	content: '';
+	position: absolute;
+	inset: 10px;
+	border: 1px solid rgba(204, 153, 51, .55);
+	pointer-events: none;
+}
+
+.schnock-voeux__flowers {
+	position: absolute;
+	right: -30px;
+	bottom: -26px;
+	width: 190px;
+	opacity: .16;
+	pointer-events: none;
+}
+
+.schnock-voeux__close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 1;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--color_gold, #CC9933);
+	font-size: 28px;
+	line-height: 40px;
+	cursor: pointer;
+}
+
+.schnock-voeux__close:hover,
+.schnock-voeux__close:focus-visible {
+	color: #FFF;
+}
+
+.schnock-voeux__logo {
+	display: block;
+	width: 96px;
+	height: auto;
+	margin: 0 auto 18px;
+}
+
+.schnock-voeux__kicker {
+	margin: 0 0 10px;
+	color: var(--color_gold, #CC9933);
+	font-family: var(--font_text);
+	font-size: .75rem;
+	font-weight: 700;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+}
+
+.schnock-voeux__title {
+	margin: 0;
+	color: #FFF;
+	font-family: var(--font_title);
+	font-size: 2.25rem;
+	font-weight: 400;
+	line-height: 1.15;
+}
+
+.schnock-voeux__divider {
+	display: block;
+	width: 48px;
+	height: 1px;
+	margin: 18px auto;
+	background: var(--color_gold, #CC9933);
+}
+
+.schnock-voeux__text {
+	position: relative;
+	margin: 0 0 26px;
+	color: #d6dce2;
+	font-family: var(--font_text);
+	font-size: 1rem;
+	line-height: 1.65;
+}
+
+.schnock-voeux__actions {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+}
+
+.schnock-voeux__btn {
+	display: inline-block;
+	padding: 14px 24px;
+	border: 1px solid var(--color_gold, #CC9933);
+	background: none;
+	color: #FFF !important;
+	font-family: var(--font_text);
+	font-size: .8125rem;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: background-color .25s, color .25s;
+}
+
+.schnock-voeux__btn--gold {
+	background: var(--color_gold, #CC9933);
+}
+
+.schnock-voeux__btn--gold:hover,
+.schnock-voeux__btn--gold:focus-visible {
+	background: #FFF;
+	border-color: #FFF;
+	color: var(--color_primary) !important;
+}
+
+.schnock-voeux__btn--link {
+	padding: 6px 4px;
+	border: 0;
+	border-bottom: 1px solid rgba(204, 153, 51, .6);
+	color: #d6dce2 !important;
+	letter-spacing: .08em;
+}
+
+.schnock-voeux__btn--link:hover,
+.schnock-voeux__btn--link:focus-visible {
+	color: #FFF !important;
+}
+
+@media (max-width: 480px) {
+	.schnock-voeux__card {
+		padding: 40px 24px 28px;
+	}
+
+	.schnock-voeux__title {
+		font-size: 1.875rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.schnock-voeux,
+	.schnock-voeux__card {
+		transition: none;
+	}
+}
+
+.schnock-voeux .schnock-voeux__card:focus {
+	outline: none !important;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, .35) !important;
+}
+
+.schnock-voeux .schnock-voeux__text {
+	margin: 0 0 28px !important;
+}

@@ -140,3 +140,161 @@ document.querySelectorAll('video[data-src]').forEach(function (video) {
 		})
 	}).observe(video)
 })
+
+//-- Season's greetings pop-up: "Joyeuses fêtes" until 31 Dec, then "Bonne année" until 10 Jan 2027 (Paris time).
+// Shown once per visitor and per message, never over the cookie banner. Preview with ?fetes=noel or ?fetes=annee
+;(function () {
+	var TEXTS = {
+		fr: {
+			noel: { kicker: "Toute l'équipe de Schnock", title: 'Joyeuses fêtes', text: "Merci d'avoir partagé cette année à nos tables. Nous vous souhaitons de très belles fêtes, et vous attendons le 31 décembre pour fêter ensemble le passage à 2027.", cta: 'Découvrir le menu du Réveillon' },
+			annee: { kicker: "Toute l'équipe de Schnock", title: 'Bonne année 2027', text: 'Nous vous souhaitons une belle et heureuse année, et nous réjouissons de vous retrouver très vite rue Guillaume Tell.' },
+			book: 'Réserver une table', close: 'Fermer',
+		},
+		en: {
+			noel: { kicker: 'From all of us at Schnock', title: 'Happy holidays', text: 'Thank you for sharing this year at our tables. We wish you a wonderful festive season, and look forward to seeing in 2027 with you on 31 December.', cta: "Discover the New Year's Eve menu" },
+			annee: { kicker: 'From all of us at Schnock', title: 'Happy New Year 2027', text: 'We wish you a happy and joyful year, and look forward to welcoming you back on rue Guillaume Tell very soon.' },
+			book: 'Book a table', close: 'Close',
+		},
+		es: {
+			noel: { kicker: 'Todo el equipo de Schnock', title: 'Felices fiestas', text: 'Gracias por compartir este año en nuestras mesas. Les deseamos unas fiestas maravillosas y les esperamos el 31 de diciembre para celebrar juntos la llegada de 2027.', cta: 'Descubrir el menú de Nochevieja' },
+			annee: { kicker: 'Todo el equipo de Schnock', title: 'Feliz año 2027', text: 'Les deseamos un año feliz y lleno de alegría, y esperamos volver a verles muy pronto en la rue Guillaume Tell.' },
+			book: 'Reservar mesa', close: 'Cerrar',
+		},
+		it: {
+			noel: { kicker: 'Tutto il team di Schnock', title: 'Buone feste', text: "Grazie per aver condiviso quest'anno alle nostre tavole. Vi auguriamo delle feste meravigliose e vi aspettiamo il 31 dicembre per festeggiare insieme l'arrivo del 2027.", cta: 'Scoprite il menù di Capodanno' },
+			annee: { kicker: 'Tutto il team di Schnock', title: 'Buon anno 2027', text: 'Vi auguriamo un anno sereno e felice, e speriamo di ritrovarvi molto presto in rue Guillaume Tell.' },
+			book: 'Prenota un tavolo', close: 'Chiudi',
+		},
+		zh: {
+			noel: { kicker: 'Schnock 全体团队', title: '节日快乐', text: '感谢您今年光临我们的餐桌。祝您节日愉快，12 月 31 日期待与您一起迎接 2027 年。', cta: '查看跨年夜菜单' },
+			annee: { kicker: 'Schnock 全体团队', title: '2027 新年快乐', text: '祝您新年幸福美满，期待早日在 Guillaume Tell 街与您再见。' },
+			book: '预订餐位', close: '关闭',
+		},
+		ja: {
+			noel: { kicker: 'Schnock スタッフ一同', title: '素敵なホリデーを', text: '今年もご来店いただき、ありがとうございました。素敵な年末をお過ごしください。12月31日は、ご一緒に2027年を迎えましょう。', cta: '大晦日のメニューを見る' },
+			annee: { kicker: 'Schnock スタッフ一同', title: '2027年 あけましておめでとうございます', text: '皆さまにとって幸せな一年となりますように。ギヨーム・テル通りで、またお会いできるのを楽しみにしております。' },
+			book: '席を予約する', close: '閉じる',
+		},
+	}
+	var params = new URLSearchParams(location.search)
+	var forced = params.get('fetes')
+	// Today's date in Paris, as YYYY-MM-DD
+	var today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })
+	var season = forced === 'noel' || forced === 'annee' ? forced : today <= '2026-12-31' ? 'noel' : today <= '2027-01-10' ? 'annee' : ''
+	if (!season || /\/(mentions-legales|politique|accessibilit|acces|access)/.test(location.pathname)) return
+	var key = 'schnock-voeux-' + season + '-2026'
+	try {
+		if (!forced && localStorage.getItem(key)) return
+	} catch (e) {}
+
+	var t = TEXTS[SCHNOCK_LANG] || TEXTS.fr
+	var msg = t[season]
+	var script = document.currentScript || document.querySelector('script[src*="site.js"]')
+	var img = function (name) {
+		return new URL('../images/' + name, script.src).href
+	}
+	// The Réveillon link comes from the menu, so it is right in every language; no link once the page is gone
+	var reveillon = season === 'noel' && !/\/reveillon\/?$/.test(location.pathname) && document.querySelector('a[href$="reveillon/"]')
+
+	function build() {
+		var box = document.createElement('div')
+		box.className = 'schnock-voeux'
+		box.innerHTML =
+			'<div class="schnock-voeux__card" role="dialog" aria-modal="true" aria-labelledby="schnock-voeux-title" tabindex="-1">' +
+			'<button type="button" class="schnock-voeux__close"><span aria-hidden="true">×</span></button>' +
+			'<img class="schnock-voeux__flowers" src="' + img('fleurs-or.png') + '" alt="" aria-hidden="true">' +
+			'<img class="schnock-voeux__logo" src="' + img('logo-schnock-blanc.png') + '" alt="Schnock">' +
+			'<p class="schnock-voeux__kicker"></p>' +
+			'<h2 class="schnock-voeux__title" id="schnock-voeux-title"></h2>' +
+			'<span class="schnock-voeux__divider" aria-hidden="true"></span>' +
+			'<p class="schnock-voeux__text"></p>' +
+			'<div class="schnock-voeux__actions"></div>' +
+			'</div>'
+		var card = box.firstChild
+		card.querySelector('.schnock-voeux__close').setAttribute('aria-label', t.close)
+		card.querySelector('.schnock-voeux__kicker').textContent = msg.kicker
+		card.querySelector('.schnock-voeux__title').textContent = msg.title
+		card.querySelector('.schnock-voeux__text').textContent = msg.text
+		var actions = card.querySelector('.schnock-voeux__actions')
+		if (reveillon) {
+			var a = document.createElement('a')
+			a.className = 'schnock-voeux__btn schnock-voeux__btn--gold'
+			a.href = reveillon.href
+			a.textContent = msg.cta
+			actions.appendChild(a)
+		}
+		var book = document.createElement('button')
+		book.type = 'button'
+		book.className = 'schnock-voeux__btn' + (reveillon ? ' schnock-voeux__btn--link' : ' schnock-voeux__btn--gold')
+		book.textContent = t.book
+		actions.appendChild(book)
+
+		var lastFocus = document.activeElement
+		function close() {
+			try {
+				localStorage.setItem(key, '1')
+			} catch (e) {}
+			box.classList.remove('is-open')
+			document.removeEventListener('keydown', onKey)
+			setTimeout(function () {
+				box.remove()
+			}, 400)
+			if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true })
+		}
+		function onKey(e) {
+			if (e.key === 'Escape') close()
+			// Keep keyboard focus inside the card while it is open
+			if (e.key === 'Tab') {
+				var f = card.querySelectorAll('button, a[href]')
+				var first = f[0], last = f[f.length - 1]
+				if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+				else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+			}
+		}
+		box.addEventListener('click', function (e) {
+			if (e.target === box) close()
+		})
+		card.querySelector('.schnock-voeux__close').addEventListener('click', close)
+		if (reveillon) actions.firstChild.addEventListener('click', function () {
+			try { localStorage.setItem(key, '1') } catch (e) {}
+		})
+		// Opens the same Zenchef booking window as the site's "Réserver" buttons
+		book.addEventListener('click', function () {
+			close()
+			var opener = document.querySelector('[data-zc-action="open"]')
+			if (opener) opener.click()
+		})
+		document.addEventListener('keydown', onKey)
+		document.body.appendChild(box)
+		requestAnimationFrame(function () {
+			requestAnimationFrame(function () {
+				box.classList.add('is-open')
+				card.focus({ preventScroll: true })
+			})
+		})
+	}
+
+	// Wait for the cookie banner to be answered: never stack two windows on the visitor
+	function cookieBannerOpen() {
+		var alert = document.getElementById('tarteaucitronAlertBig')
+		var panel = document.getElementById('tarteaucitron')
+		var visible = function (el) {
+			return el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'
+		}
+		return visible(alert) || visible(panel)
+	}
+	var shown = false
+	var waited = 0
+	function tryShow() {
+		if (shown) return
+		// tarteaucitron builds its banner a moment after load: give it up to 8 s to appear
+		var notReady = window.tarteaucitron && !document.getElementById('tarteaucitronRoot') && waited < 8000
+		if (notReady || cookieBannerOpen()) {
+			waited += 500
+			return setTimeout(tryShow, 500)
+		}
+		shown = true
+		build()
+	}
+	setTimeout(tryShow, forced ? 300 : 2500)
+})()
