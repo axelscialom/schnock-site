@@ -62,29 +62,37 @@ function schnockSendForm(form, subject, done) {
 		$btn.prop('disabled', false).val(label)
 		schnockShowFallback(form, data)
 	}
-	var request = SCHNOCK_WEB3FORMS_KEY
-		? {
-				url: 'https://api.web3forms.com/submit',
-				method: 'POST',
-				contentType: 'application/json',
-				data: JSON.stringify($.extend({}, data, { access_key: SCHNOCK_WEB3FORMS_KEY, subject: data._subject, from_name: 'Site Schnock', replyto: data.email })),
-			}
-		: { url: SCHNOCK_FORM_ENDPOINT, method: 'POST', data: data }
-	$.ajax(
-		$.extend(request, {
-			dataType: 'json',
-			timeout: 12000,
-			headers: { Accept: 'application/json' },
+	// Services tried in order: Web3Forms first when its key is set, then FormSubmit. The fallback box only shows if all fail.
+	var services = []
+	if (SCHNOCK_WEB3FORMS_KEY)
+		services.push({
+			url: 'https://api.web3forms.com/submit',
+			method: 'POST',
+			contentType: 'application/json',
+			data: JSON.stringify($.extend({}, data, { access_key: SCHNOCK_WEB3FORMS_KEY, subject: data._subject, from_name: 'Site Schnock', replyto: data.email })),
 		})
-	)
-		.done(function (res) {
-			// Both services can answer 200 while refusing: check the flag
-			if (res && String(res.success) === 'false') return fail()
-			$btn.prop('disabled', false).val(label)
-			$(form).find('.schnock-fallback').remove()
-			done(res)
-		})
-		.fail(fail)
+	services.push({ url: SCHNOCK_FORM_ENDPOINT, method: 'POST', data: data })
+	var attempt = function (i) {
+		if (i >= services.length) return fail()
+		$.ajax(
+			$.extend(services[i], {
+				dataType: 'json',
+				timeout: 10000,
+				headers: { Accept: 'application/json' },
+			})
+		)
+			.done(function (res) {
+				// Both services can answer 200 while refusing: check the flag
+				if (!res || String(res.success) !== 'true') return attempt(i + 1)
+				$btn.prop('disabled', false).val(label)
+				$(form).find('.schnock-fallback').remove()
+				done(res)
+			})
+			.fail(function () {
+				attempt(i + 1)
+			})
+	}
+	attempt(0)
 }
 
 //-- Slow zoom on the hero photo (the photo moves to its own layer so only it scales)
